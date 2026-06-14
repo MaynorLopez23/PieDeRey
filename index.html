@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>Simulador Pie de Rey — LMH Informática</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="hico">📐</div>
+  <div class="htxt">
+    <h1>SIMULADOR — PIE DE REY</h1>
+    <p id="header-sub">Instrumento de medición de precisión · Apreciación: 0.1 mm · Rango: 0 – 120 mm / 0 – 4.72"</p>
+  </div>
+  <div class="hbadge">
+    <strong>NONIO / VERNIER</strong>
+    <span id="badge-info">mm: 10 div = 9 mm · in: 10 div = 0.9"</span>
+  </div>
+</header>
+
+<main>
+  <section class="csec">
+    <div class="rbar">
+      <div>
+        <div class="rlbl">Medida actual</div>
+        <div id="header-reading">
+          <span id="hr-int">00</span><span class="dec">.<span id="hr-dec">0</span></span><span class="unit" id="hr-unit">mm</span>
+        </div>
+      </div>
+      <button class="unit-toggle-btn" id="unit-toggle" onclick="toggleUnit()">🔄 Cambiar a pulgadas (in)</button>
+      <div class="pbadge" id="pbadge">⚠ MODO PRÁCTICA</div>
+    </div>
+    <div class="cwrap">
+      <canvas id="c" width="920" height="452"></canvas>
+    </div>
+  </section>
+
+  <div class="cgrid">
+    <!-- Reading -->
+    <div class="card">
+      <h3>Lectura del instrumento</h3>
+      <div class="bignum" id="bignum-disp">
+        <span id="br-int">00</span><span class="dec">.<span id="br-dec">0</span></span><span class="unit"><span id="br-unit">mm</span></span>
+      </div>
+      <div class="bdown">
+        <div class="bdi">
+          <div class="bdn">①</div>
+          <div class="bdl">Escala principal</div>
+          <div class="bdv"><span id="bv-int">0</span> <span class="ulbl">mm</span></div>
+        </div>
+        <div class="bdi">
+          <div class="bdn">②</div>
+          <div class="bdl">Nonio (+)</div>
+          <div class="bdv">+<span id="bv-dec">0.0</span> <span class="ulbl">mm</span></div>
+        </div>
+        <div class="bdi tot">
+          <div class="bdn">∑</div>
+          <div class="bdl">Total</div>
+          <div class="bdv"><span id="bv-tot">0.0</span> <span class="ulbl">mm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+      <h3>Controles de ajuste</h3>
+      <div class="srow">
+        <span id="sl-min">0</span>
+        <input type="range" id="slider" min="0" max="120" step="0.1" value="0" oninput="sliderInput(+this.value)" />
+        <span id="sl-max">120 mm</span>
+      </div>
+      <div class="brow" id="adj-btns">
+        <button onclick="adjBtn(-5)">−5 mm</button>
+        <button onclick="adjBtn(-1)">−1 mm</button>
+        <button onclick="adjBtn(-0.1)">−0.1</button>
+        <button onclick="adjBtn(+0.1)">+0.1</button>
+        <button onclick="adjBtn(+1)">+1 mm</button>
+        <button onclick="adjBtn(+5)">+5 mm</button>
+      </div>
+      <button class="baccent" onclick="randomize()">🎲 &nbsp;Generar medida aleatoria</button>
+      <div class="kbhint" id="kbhint">
+        <strong>Teclado:</strong> <kbd>←</kbd><kbd>→</kbd> ±0.1 mm &nbsp;·&nbsp;
+        <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> ±1 mm<br>
+        <strong>Mouse / Táctil:</strong> arrastra el instrumento
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="card">
+      <h3>Modo práctica</h3>
+      <p class="pdesc">Genera una medida al azar, lee el instrumento y verifica tu respuesta.</p>
+      <button class="bprac" onclick="newPractice()">🎯 &nbsp;Nueva medida de práctica</button>
+      <div id="pform">
+        <label id="pform-label">Escribe tu lectura (mm):</label>
+        <input type="number" id="ans" min="0" max="120" step="0.1" placeholder="ej. 47.3" />
+        <button onclick="checkAns()">Verificar respuesta ✓</button>
+      </div>
+      <div id="pres"></div>
+    </div>
+  </div>
+
+  <section class="psec">
+    <h2>Partes del instrumento</h2>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
